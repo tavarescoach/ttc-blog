@@ -125,6 +125,9 @@ const faq = d.perguntas.length
   .corpo :global(p) { margin: 0 0 1.1em; }
   .corpo :global(ul), .corpo :global(ol) { padding-left: 1.3em; }
   .corpo :global(li) { margin-bottom: 0.4em; }
+  .corpo :global(table) { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.6em 0; font-size: 0.92rem; line-height: 1.5; }
+  .corpo :global(th), .corpo :global(td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e4e5e8; min-width: 128px; }
+  .corpo :global(th) { background: var(--azul); color: #fff; }
   .corpo :global(blockquote) { margin: 1.6em 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--vermelho); font-style: italic; color: var(--azul); font-size: 1.15rem; }
   .corpo :global(strong) { color: var(--preto); }
   .corpo :global(.faca-hoje) { background: var(--cinza-claro); border-radius: var(--raio); padding: 20px 24px; margin: 1.8em 0; border-left: 4px solid var(--azul); }

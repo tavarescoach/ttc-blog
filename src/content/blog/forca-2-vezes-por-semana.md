@@ -1,7 +1,7 @@
 ---
 titulo: "Treino de força 2 vezes por semana: por onde começar"
 descricao: "A OMS recomenda força em 2 ou mais dias por semana. Veja como transformar essa recomendação em uma rotina que cabe numa semana corrida."
-data: 2026-12-30
+data: 2026-12-30T12:00:00Z
 tema: "Começar a treinar"
 palavraChave: "treino de força 2 vezes por semana"
 funil: "topo"
