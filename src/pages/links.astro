@@ -1,0 +1,58 @@
+---
+// Página do link da bio do Instagram (@tavarescoach e @tavarescoachtrainingcenter).
+// O "artigo da semana" é sempre o post mais novo: não precisa mexer na bio.
+import Base from "../layouts/Base.astro";
+import { LINK_WHATSAPP_BIO } from "../config";
+import { postsPublicados } from "../lib/posts";
+
+const [ultimo] = await postsPublicados();
+---
+<Base titulo="Links" descricao="Fale com o TTC, receba o guia grátis e leia o artigo da semana.">
+  <section class="links estreita">
+    <p class="chapeu">TTC Centro de Performance · Copacabana</p>
+    <h1>Por onde você quer começar?</h1>
+    <ul>
+      {
+        ultimo && (
+          <li>
+            <a class="item destaque" href={`/blog/${ultimo.id}`}>
+              <span class="rotulo">Artigo da semana</span>
+              <span class="titulo">{ultimo.data.titulo}</span>
+            </a>
+          </li>
+        )
+      }
+      <li>
+        <a class="item" href="/guia">
+          <span class="rotulo">Grátis</span>
+          <span class="titulo">Guia: os 6 movimentos que a vida pede</span>
+        </a>
+      </li>
+      <li>
+        <a class="item" href={LINK_WHATSAPP_BIO}>
+          <span class="rotulo">WhatsApp</span>
+          <span class="titulo">Agendar minha consulta-treino</span>
+        </a>
+      </li>
+      <li>
+        <a class="item" href="/">
+          <span class="rotulo">Blog</span>
+          <span class="titulo">Todos os artigos</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .links { padding-top: 40px; text-align: center; }
+  .links h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
+  ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .item { display: block; text-decoration: none; border: 2px solid var(--azul); border-radius: var(--raio); padding: 16px 20px; color: var(--azul); transition: background 0.15s ease; }
+  .item:hover { background: var(--cinza-claro); color: var(--azul); }
+  .item.destaque { background: var(--azul); color: #fff; }
+  .item.destaque:hover { background: var(--azul-2); color: #fff; }
+  .rotulo { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; color: var(--vermelho); }
+  .destaque .rotulo { color: #ff6b7a; }
+  .titulo { display: block; font-weight: 700; font-size: 1.05rem; line-height: 1.4; margin-top: 2px; }
+</style>

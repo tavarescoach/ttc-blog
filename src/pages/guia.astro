@@ -1,0 +1,39 @@
+---
+// Página de captura: o presente grátis em troca do contato.
+import Base from "../layouts/Base.astro";
+import Captura from "../components/Captura.astro";
+---
+<Base
+  titulo="Guia grátis: os 6 movimentos que a vida pede"
+  descricao="Os 6 movimentos que você faz todo dia, numa página, com uma rotina de 5 minutos para começar. Do TTC Centro de Performance, em Copacabana."
+>
+  <section class="estreita guia">
+    <p class="chapeu">Guia grátis · 1 página</p>
+    <h1>Os 6 movimentos que a vida pede</h1>
+    <p class="linha-fina">
+      Sentar e levantar, pegar do chão, empurrar, puxar, carregar e se levantar do chão. Quem fica forte nesses 6 ganha
+      força para o que importa fora da academia.
+    </p>
+    <ul class="beneficios">
+      <li><strong>Uma página</strong>, para ler em 2 minutos.</li>
+      <li><strong>Uma rotina de 5 minutos</strong> para começar em casa, sem equipamento.</li>
+      <li><strong>1 e-mail por semana</strong> depois, com uma dica prática e a fonte de cada estudo. Sair é um clique.</li>
+    </ul>
+    <Captura
+      titulo="Receba o guia"
+      texto="Deixe seu contato para receber o guia."
+      ref="GUIA"
+    />
+    <p class="pequeno">
+      Seus dados ficam só com o TTC e servem apenas para enviar o guia e os e-mails da semana. Você pode sair a qualquer momento.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .guia { padding-top: 40px; }
+  .linha-fina { font-size: 1.2rem; color: var(--suave); line-height: 1.5; }
+  .beneficios { padding-left: 1.2em; }
+  .beneficios li { margin-bottom: 8px; }
+  .pequeno { font-size: 0.85rem; color: var(--suave); }
+</style>

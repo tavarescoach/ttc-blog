@@ -1,0 +1,52 @@
+---
+// Bloco de captura de contato.
+// Com BREVO_FORM_URL preenchido, mostra o formulário da Brevo (lista de e-mail).
+// Sem ele, leva ao WhatsApp do TTC com o código de origem.
+import { BREVO_FORM_URL, linkWhatsApp } from "../config";
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+  ref?: string;
+}
+const {
+  titulo = "Receba a dica da semana",
+  texto = "Um e-mail por semana, com 3 minutos de leitura: um problema comum de quem quer treinar, o que a ciência já descobriu sobre ele e uma ação de 5 minutos.",
+  ref = "BLOG",
+} = Astro.props;
+---
+<aside class="captura" aria-label={titulo}>
+  <p class="chapeu">Grátis</p>
+  <h2>{titulo}</h2>
+  <p>{texto}</p>
+  {
+    BREVO_FORM_URL ? (
+      <iframe
+        class="brevo"
+        src={BREVO_FORM_URL}
+        title="Formulário de inscrição"
+        loading="lazy"
+        scrolling="auto"
+      />
+    ) : (
+      <a class="botao claro" href={linkWhatsApp(ref, "Ola, quero receber o guia e as dicas do TTC.")}>
+        Quero receber pelo WhatsApp
+      </a>
+    )
+  }
+</aside>
+
+<style>
+  .captura {
+    background: var(--azul);
+    color: #fff;
+    border-radius: var(--raio);
+    padding: 32px 28px;
+    margin: 48px 0;
+    border-top: 4px solid var(--vermelho);
+  }
+  .captura h2 { color: #fff; margin: 0.1em 0 0.3em; }
+  .captura p { color: #dfe3ea; margin: 0 0 20px; }
+  .captura .chapeu { color: #ff6b7a; margin: 0; }
+  .brevo { width: 100%; min-height: 420px; border: 0; border-radius: 10px; background: #fff; }
+</style>

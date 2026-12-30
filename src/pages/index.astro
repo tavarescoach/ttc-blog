@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import Captura from "../components/Captura.astro";
+import { SITE } from "../config";
+import { postsPublicados, dataBR } from "../lib/posts";
+
+const posts = await postsPublicados();
+---
+<Base titulo={SITE.nome} descricao={SITE.descricao}>
+  <section class="capa">
+    <div class="largura">
+      <p class="chapeu">Blog do TTC Centro de Performance</p>
+      <h1>Força para a vida real, explicada sem enrolação</h1>
+      <p class="sub">
+        O que a ciência mostra sobre treino de força, o que funciona na prática com alunos de verdade e como começar,
+        mesmo com a rotina corrida.
+      </p>
+      <a class="botao claro" href="/guia">Receber o guia grátis</a>
+    </div>
+  </section>
+
+  <section class="largura lista" aria-labelledby="tituloArtigos">
+    <h2 id="tituloArtigos">Artigos</h2>
+    {posts.length === 0 && <p>O primeiro artigo sai em breve.</p>}
+    <div class="grade">
+      {
+        posts.map((p) => (
+          <article class="cartao">
+            <p class="chapeu">{p.data.tema}</p>
+            <h3><a href={`/blog/${p.id}`}>{p.data.titulo}</a></h3>
+            <p class="resumo">{p.data.descricao}</p>
+            <p class="meta">{dataBR(p.data.data)}{p.data.rascunho && " · rascunho"}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="estreita">
+    <Captura ref="BLOG" />
+  </div>
+</Base>
+
+<style>
+  .capa { background: linear-gradient(160deg, var(--azul) 0%, var(--azul-2) 100%); color: #fff; padding: 64px 0 72px; }
+  .capa h1 { color: #fff; max-width: 14ch; }
+  .capa .chapeu { color: #ff6b7a; }
+  .sub { color: #dfe3ea; max-width: 56ch; margin: 0 0 28px; }
+  .lista { padding-top: 24px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+  .cartao { border: 1px solid #e4e5e8; border-radius: var(--raio); padding: 22px; border-top: 3px solid var(--azul); }
+  .cartao h3 { margin: 0.2em 0 0.4em; font-size: 1.7rem; }
+  .cartao h3 a { text-decoration: none; color: var(--azul); }
+  .cartao h3 a:hover { color: var(--vermelho); }
+  .cartao .chapeu { margin: 0; }
+  .resumo { margin: 0 0 12px; font-size: 0.97rem; line-height: 1.6; }
+  .meta { margin: 0; font-size: 0.85rem; color: var(--suave); }
+</style>

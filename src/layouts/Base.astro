@@ -1,0 +1,156 @@
+---
+import { SITE, STUDIO, AUTOR } from "../config";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  tipo?: "website" | "article";
+  schema?: Record<string, unknown>[];
+}
+
+const { titulo, descricao, tipo = "website", schema = [] } = Astro.props;
+const canonica = new URL(Astro.url.pathname, SITE.url).href;
+const tituloCompleto = titulo === SITE.nome ? `${SITE.nome} · ${SITE.marca}` : `${titulo} · ${SITE.nome}`;
+
+const organizacao = {
+  "@context": "https://schema.org",
+  "@type": "HealthClub",
+  "@id": `${STUDIO.site}#studio`,
+  name: STUDIO.nome,
+  url: STUDIO.site,
+  sameAs: [STUDIO.instagram, AUTOR.instagram],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: STUDIO.endereco,
+    addressLocality: STUDIO.cidade,
+    addressRegion: STUDIO.uf,
+    addressCountry: STUDIO.pais,
+  },
+};
+const schemas = [organizacao, ...schema];
+---
+<!doctype html>
+<html lang={SITE.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonica} />
+    {!SITE.noAr && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta name="theme-color" content="#011C40" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <header class="topo">
+      <div class="largura topo-linha">
+        <a href="/" class="logo" aria-label="Blog TTC, página inicial">TTC<span>·</span>Blog</a>
+        <nav aria-label="Principal">
+          <a href="/">Artigos</a>
+          <a href="/guia" class="nav-cta">Guia grátis</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="rodape">
+      <div class="largura">
+        <p class="rodape-marca">{STUDIO.nome}</p>
+        <p>{STUDIO.endereco}, {STUDIO.bairro}, {STUDIO.cidade}</p>
+        <p>
+          <a href={STUDIO.instagram}>@tavarescoachtrainingcenter</a> ·
+          <a href={AUTOR.instagram}>@tavarescoach</a> ·
+          <a href={STUDIO.site}>ttcstudio.com.br</a>
+        </p>
+        <p class="aviso">
+          Conteúdo educativo. Não substitui a avaliação de um médico ou de outro profissional de saúde.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --azul: #011c40;
+    --azul-2: #0a2a55;
+    --cinza: #cecece;
+    --cinza-claro: #f3f3f4;
+    --preto: #0c0c0f;
+    --vermelho: #b20016;
+    --texto: #1b1d22;
+    --suave: #5a5f6b;
+    --raio: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: Raleway, system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--texto);
+    background: #fff;
+  }
+  a { color: var(--azul); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--vermelho); }
+  h1, h2, h3 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    line-height: 1.05;
+    color: var(--azul);
+  }
+  h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin: 0.2em 0 0.3em; }
+  h2 { font-size: clamp(1.8rem, 5vw, 2.3rem); margin: 1.6em 0 0.4em; }
+  h3 { font-size: 1.5rem; margin: 1.4em 0 0.3em; }
+  img { max-width: 100%; height: auto; }
+  .largura { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  .estreita { max-width: 700px; margin: 0 auto; padding: 0 22px; }
+
+  .topo { background: var(--azul); color: #fff; }
+  .topo-linha { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
+  .logo { font-family: "Bebas Neue", Impact, sans-serif; font-size: 1.9rem; color: #fff; text-decoration: none; letter-spacing: 1px; }
+  .logo span { color: var(--vermelho); margin: 0 4px; }
+  .topo nav { display: flex; gap: 18px; align-items: center; font-size: 0.95rem; }
+  .topo nav a { color: #fff; text-decoration: none; font-weight: 500; }
+  .topo nav a:hover { color: var(--cinza); }
+  .nav-cta { border: 1px solid rgba(255,255,255,0.5); padding: 6px 14px; border-radius: 999px; }
+
+  .rodape { background: var(--preto); color: #c9cbd1; margin-top: 80px; padding: 40px 0; font-size: 0.9rem; line-height: 1.6; }
+  .rodape a { color: #fff; }
+  .rodape-marca { font-family: "Bebas Neue", Impact, sans-serif; font-size: 1.5rem; color: #fff; margin: 0 0 6px; }
+  .rodape p { margin: 0 0 6px; }
+  .aviso { margin-top: 14px !important; color: #8d919b; }
+
+  .botao {
+    display: inline-block;
+    background: var(--azul);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 26px;
+    border-radius: 999px;
+    border: 2px solid var(--azul);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .botao:hover { background: #fff; color: var(--azul) !important; }
+  .botao.claro { background: #fff; color: var(--azul) !important; border-color: #fff; }
+  .botao.claro:hover { background: transparent; color: #fff !important; }
+  .chapeu { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; color: var(--vermelho); }
+</style>

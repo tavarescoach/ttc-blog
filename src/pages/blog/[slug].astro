@@ -1,0 +1,115 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Captura from "../../components/Captura.astro";
+import Autor from "../../components/Autor.astro";
+import { SITE, AUTOR, STUDIO } from "../../config";
+import { postsPublicados, dataBR, minutosLeitura } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await postsPublicados();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const url = new URL(`/blog/${post.id}`, SITE.url).href;
+
+const artigo = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: d.titulo,
+  description: d.descricao,
+  datePublished: d.data.toISOString(),
+  dateModified: (d.atualizado ?? d.data).toISOString(),
+  inLanguage: "pt-BR",
+  mainEntityOfPage: url,
+  keywords: d.palavraChave,
+  author: {
+    "@type": "Person",
+    name: AUTOR.nome,
+    jobTitle: AUTOR.cargo,
+    hasCredential: AUTOR.registro,
+    sameAs: [AUTOR.instagram],
+    worksFor: { "@id": `${STUDIO.site}#studio` },
+  },
+  publisher: { "@id": `${STUDIO.site}#studio` },
+  citation: d.fontes.map((f) => f.url),
+};
+const faq = d.perguntas.length
+  ? [{
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: d.perguntas.map((q) => ({
+        "@type": "Question",
+        name: q.pergunta,
+        acceptedAnswer: { "@type": "Answer", text: q.resposta },
+      })),
+    }]
+  : [];
+---
+<Base titulo={d.titulo} descricao={d.descricao} tipo="article" schema={[artigo, ...faq]}>
+  <article class="estreita artigo">
+    <p class="chapeu">{d.tema}</p>
+    <h1>{d.titulo}</h1>
+    <p class="linha-fina">{d.descricao}</p>
+    <p class="meta">
+      Por <strong>{AUTOR.nome}</strong>, {AUTOR.registro} · {dataBR(d.data)} · {minutosLeitura(post.body ?? "")} min de leitura
+      {d.rascunho && <span class="selo">Rascunho</span>}
+    </p>
+
+    <div class="corpo">
+      <Content />
+    </div>
+
+    {
+      d.perguntas.length > 0 && (
+        <section class="perguntas" aria-labelledby="tituloPerguntas">
+          <h2 id="tituloPerguntas">Perguntas frequentes</h2>
+          {d.perguntas.map((q) => (
+            <details>
+              <summary>{q.pergunta}</summary>
+              <p>{q.resposta}</p>
+            </details>
+          ))}
+        </section>
+      )
+    }
+
+    <Captura ref={d.ref} />
+
+    <Autor />
+
+    {
+      d.fontes.length > 0 && (
+        <section class="fontes" aria-labelledby="tituloFontes">
+          <h2 id="tituloFontes">Fontes</h2>
+          <ol>
+            {d.fontes.map((f) => (
+              <li><a href={f.url} rel="noopener">{f.titulo}</a></li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .artigo { padding-top: 40px; }
+  .linha-fina { font-size: 1.2rem; color: var(--suave); margin: 0 0 16px; line-height: 1.5; }
+  .meta { font-size: 0.9rem; color: var(--suave); border-bottom: 1px solid #e4e5e8; padding-bottom: 22px; margin-bottom: 8px; }
+  .selo { background: var(--vermelho); color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; margin-left: 8px; }
+  .corpo :global(p) { margin: 0 0 1.1em; }
+  .corpo :global(ul), .corpo :global(ol) { padding-left: 1.3em; }
+  .corpo :global(li) { margin-bottom: 0.4em; }
+  .corpo :global(blockquote) { margin: 1.6em 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--vermelho); font-style: italic; color: var(--azul); font-size: 1.15rem; }
+  .corpo :global(strong) { color: var(--preto); }
+  .corpo :global(.faca-hoje) { background: var(--cinza-claro); border-radius: var(--raio); padding: 20px 24px; margin: 1.8em 0; border-left: 4px solid var(--azul); }
+  .perguntas details { border-bottom: 1px solid #e4e5e8; padding: 12px 0; }
+  .perguntas summary { cursor: pointer; font-weight: 700; color: var(--azul); }
+  .perguntas details p { margin: 10px 0 0; }
+  .fontes { font-size: 0.9rem; }
+  .fontes li { margin-bottom: 6px; word-break: break-word; }
+</style>
