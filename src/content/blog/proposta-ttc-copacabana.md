@@ -50,4 +50,4 @@ O TTC Centro de Performance (TavaresCoach Training Center) é um estúdio de tre
 
 **Contato para a imprensa:** [luan@ttcstudio.com.br](mailto:luan@ttcstudio.com.br) · Instagram [@tavarescoachtrainingcenter](https://www.instagram.com/tavarescoachtrainingcenter/)
 
-**Leia também:** [Como é a primeira visita](/blog/aula-experimental-copacabana) · [Academia ou personal: como escolher](/blog/academia-em-copacabana-ou-personal)
+**Leia também:** [Como é a primeira visita](/blog/aula-experimental-copacabana) · [Como nasceu o TTC](/blog/como-nasceu-o-ttc)
