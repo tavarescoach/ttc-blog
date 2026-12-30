@@ -11,5 +11,5 @@
 
 ## Páginas
 - [Artigos](https://blog.ttcstudio.com.br/): lista de todos os artigos.
-- [Guia grátis](https://blog.ttcstudio.com.br/guia): os 6 movimentos que a vida pede.
+- [Guia grátis](https://blog.ttcstudio.com.br/guia): os 4 movimentos que a vida pede.
 - [Links](https://blog.ttcstudio.com.br/links): contato e artigo da semana.
