@@ -45,4 +45,4 @@ export const LINK_WHATSAPP_BIO = "https://agente.ttcstudio.com.br/webhook/ig";
 
 // Formulário da Brevo. Vazio até a conta da Brevo existir (manual de e-mail, Parte 1).
 // Quando existir, colar aqui o link de compartilhamento do formulário "Presente 6 movimentos".
-export const BREVO_FORM_URL = "";
+export const BREVO_FORM_URL = "https://e5954237.sibforms.com/v2/serve/MUIFAGw0xvEiLxj3uvsnyWvg_QM7bRp_FOPHxpEZOwFSL8IIPhh120mZ5bZcRX33gmhhmPCo1UuYkpM5jrj_M7KieMzxbwcAkwguoGFr6K5NB7sXfKCtxoINE2RchOvOhievIE77YsLIeHfKq3DSmBKsxVrMgCPztA3zLWhPzSFioqHjUY7Jo7FQWm5Xn9AoGLqDnJKlUdyN-nIOMQ==";
