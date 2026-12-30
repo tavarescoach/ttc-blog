@@ -3,6 +3,8 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Captura from "../../components/Captura.astro";
 import Autor from "../../components/Autor.astro";
+import Compartilhar from "../../components/Compartilhar.astro";
+import BarraFixa from "../../components/BarraFixa.astro";
 import { SITE, AUTOR, STUDIO } from "../../config";
 import { postsPublicados, dataBR, minutosLeitura } from "../../lib/posts";
 
@@ -36,6 +38,7 @@ const artigo = {
   },
   publisher: { "@id": `${STUDIO.site}#studio` },
   citation: d.fontes.map((f) => f.url),
+  image: new URL(`/og/${post.id}.png`, SITE.url).href,
 };
 const faq = d.perguntas.length
   ? [{
@@ -49,7 +52,7 @@ const faq = d.perguntas.length
     }]
   : [];
 ---
-<Base titulo={d.titulo} descricao={d.descricao} tipo="article" schema={[artigo, ...faq]}>
+<Base titulo={d.titulo} descricao={d.descricao} tipo="article" schema={[artigo, ...faq]} imagem={`/og/${post.id}.png`}>
   <article class="estreita artigo">
     <p class="chapeu">{d.tema}</p>
     <h1>{d.titulo}</h1>
@@ -58,6 +61,21 @@ const faq = d.perguntas.length
       Por <strong>{AUTOR.nome}</strong>, {AUTOR.registro} · {dataBR(d.data)} · {minutosLeitura(post.body ?? "")} min de leitura
       {d.rascunho && <span class="selo">Rascunho</span>}
     </p>
+
+    <Compartilhar url={url} titulo={d.titulo} />
+
+    {
+      d.capa && (
+        <figure class="capa">
+          <img src={d.capa} alt={d.capaAlt ?? ""} width="1200" height="675" loading="eager" decoding="async" />
+          {d.capaCredito && (
+            <figcaption>
+              Foto: {d.capaCreditoUrl ? <a href={d.capaCreditoUrl} rel="noopener">{d.capaCredito}</a> : d.capaCredito}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
 
     <div class="corpo">
       <Content />
@@ -79,6 +97,8 @@ const faq = d.perguntas.length
 
     <Captura ref={d.ref} />
 
+    <Compartilhar url={url} titulo={d.titulo} />
+
     <Autor />
 
     {
@@ -94,6 +114,7 @@ const faq = d.perguntas.length
       )
     }
   </article>
+  <BarraFixa ref={d.ref} />
 </Base>
 
 <style>
@@ -111,5 +132,19 @@ const faq = d.perguntas.length
   .perguntas summary { cursor: pointer; font-weight: 700; color: var(--azul); }
   .perguntas details p { margin: 10px 0 0; }
   .fontes { font-size: 0.9rem; }
+  .capa { margin: 8px 0 28px; }
+  .capa img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raio); background: var(--cinza-claro); }
+  .capa figcaption { font-size: 0.78rem; color: var(--suave); margin-top: 6px; }
+  .corpo :global(.cta-inline) { margin: 2em 0; padding: 22px 24px; border-radius: var(--raio); }
+  .corpo :global(.cta-inline p) { margin: 0 0 12px; font-size: 0.97rem; }
+  .corpo :global(.cta-titulo) { font-family: "Bebas Neue", Impact, sans-serif; font-size: 1.6rem !important; line-height: 1.1; margin-bottom: 6px !important; }
+  .corpo :global(.cta-whats) { background: #eaf6ef; border-left: 4px solid #1f8f4e; }
+  .corpo :global(.cta-whats .cta-titulo) { color: #155c33; }
+  .corpo :global(.cta-email) { background: var(--cinza-claro); border-left: 4px solid var(--azul); }
+  .corpo :global(.cta-email .cta-titulo) { color: var(--azul); }
+  .corpo :global(.cta-botao) { display: inline-block; font-weight: 700; padding: 10px 20px; border-radius: 999px; text-decoration: none; color: #fff; }
+  .corpo :global(.cta-whats .cta-botao) { background: #1f8f4e; }
+  .corpo :global(.cta-email .cta-botao) { background: var(--azul); }
+  .corpo :global(.cta-botao:hover) { opacity: 0.9; color: #fff; }
   .fontes li { margin-bottom: 6px; word-break: break-word; }
 </style>

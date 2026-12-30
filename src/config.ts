@@ -9,7 +9,7 @@ export const SITE = {
   idioma: "pt-BR",
   // Enquanto for false, o site pede ao Google para NÃO indexar (fase de revisão).
   // Trocar para true no dia do lançamento, com o "ok" do Luan.
-  noAr: false,
+  noAr: true,
 };
 
 export const AUTOR = {

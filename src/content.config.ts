@@ -18,6 +18,10 @@ const blog = defineCollection({
       .default([]),
     fontes: z.array(z.object({ titulo: z.string(), url: z.string().url() })).default([]),
     ref: z.string().default("BLOG"),
+    capa: z.string().url().optional(),
+    capaAlt: z.string().optional(),
+    capaCredito: z.string().optional(),
+    capaCreditoUrl: z.string().url().optional(),
   }),
 });
 

@@ -1,0 +1,30 @@
+---
+// Barra fixa no rodapé da tela, sempre visível durante a leitura:
+// WhatsApp (consulta-treino) e e-mail (dica da semana).
+import { linkWhatsApp } from "../config";
+interface Props { ref?: string }
+const { ref = "BLOG" } = Astro.props;
+---
+<div class="barra" role="complementary" aria-label="Fale com o TTC">
+  <a class="b whats" href={linkWhatsApp(ref, "Ola, vim pelo blog do TTC e quero agendar minha consulta-treino.")} rel="noopener">
+    Consulta-treino grátis
+  </a>
+  <a class="b email" href="/guia">Dica por e-mail</a>
+</div>
+
+<style>
+  .barra {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: flex; gap: 10px; justify-content: center;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid #e4e5e8;
+    box-shadow: 0 -6px 18px rgba(1, 28, 64, 0.08);
+  }
+  .b { flex: 1 1 0; max-width: 260px; text-align: center; font-weight: 700; font-size: 0.92rem; padding: 11px 12px; border-radius: 999px; text-decoration: none; }
+  .whats { background: #1f8f4e; color: #fff; }
+  .whats:hover { background: #18713d; color: #fff; }
+  .email { background: var(--azul); color: #fff; }
+  .email:hover { background: var(--azul-2); color: #fff; }
+  :global(body) { padding-bottom: 72px; }
+</style>

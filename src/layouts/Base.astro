@@ -6,9 +6,11 @@ interface Props {
   descricao: string;
   tipo?: "website" | "article";
   schema?: Record<string, unknown>[];
+  imagem?: string;
 }
 
-const { titulo, descricao, tipo = "website", schema = [] } = Astro.props;
+const { titulo, descricao, tipo = "website", schema = [], imagem = "/og/inicio.png" } = Astro.props;
+const imagemAbs = new URL(imagem, SITE.url).href;
 const canonica = new URL(Astro.url.pathname, SITE.url).href;
 const tituloCompleto = titulo === SITE.nome ? `${SITE.nome} · ${SITE.marca}` : `${titulo} · ${SITE.nome}`;
 
@@ -44,6 +46,12 @@ const schemas = [organizacao, ...schema];
     <meta property="og:url" content={canonica} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:image" content={imagemAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titulo} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imagemAbs} />
     <meta name="theme-color" content="#011C40" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -58,7 +66,7 @@ const schemas = [organizacao, ...schema];
   <body>
     <header class="topo">
       <div class="largura topo-linha">
-        <a href="/" class="logo" aria-label="Blog TTC, página inicial">TTC<span>·</span>Blog</a>
+        <a href="/" class="logo" aria-label="Blog TTC, página inicial"><img src="/ttc-logo-branco.png" alt="TTC" width="96" height="36" /><span class="sep">|</span>Blog</a>
         <nav aria-label="Principal">
           <a href="/">Artigos</a>
           <a href="/guia" class="nav-cta">Guia grátis</a>
@@ -126,7 +134,9 @@ const schemas = [organizacao, ...schema];
   .topo { background: var(--azul); color: #fff; }
   .topo-linha { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
   .logo { font-family: "Bebas Neue", Impact, sans-serif; font-size: 1.9rem; color: #fff; text-decoration: none; letter-spacing: 1px; }
-  .logo span { color: var(--vermelho); margin: 0 4px; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo img { height: 30px; width: auto; }
+  .logo .sep { color: var(--vermelho); }
   .topo nav { display: flex; gap: 18px; align-items: center; font-size: 0.95rem; }
   .topo nav a { color: #fff; text-decoration: none; font-weight: 500; }
   .topo nav a:hover { color: var(--cinza); }

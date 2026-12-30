@@ -1,0 +1,48 @@
+---
+// Botões de compartilhar: WhatsApp, botão nativo do celular, Facebook e copiar link.
+interface Props {
+  url: string;
+  titulo: string;
+}
+const { url, titulo } = Astro.props;
+const textoWhats = encodeURIComponent(`${titulo}\n${url}`);
+---
+<div class="compartilhar" aria-label="Compartilhar este artigo">
+  <span class="rotulo">Compartilhar</span>
+  <a class="bt whats" href={`https://api.whatsapp.com/send?text=${textoWhats}`} rel="noopener" target="_blank">WhatsApp</a>
+  <button class="bt nativo" type="button" data-titulo={titulo} data-url={url} hidden>Enviar…</button>
+  <a class="bt" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} rel="noopener" target="_blank">Facebook</a>
+  <button class="bt copiar" type="button" data-url={url}>Copiar link</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".compartilhar .nativo").forEach((b) => {
+    if (navigator.share) {
+      b.hidden = false;
+      b.addEventListener("click", () => {
+        navigator.share({ title: b.dataset.titulo, url: b.dataset.url }).catch(() => {});
+      });
+    }
+  });
+  document.querySelectorAll<HTMLButtonElement>(".compartilhar .copiar").forEach((b) => {
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.url || location.href);
+        const antes = b.textContent;
+        b.textContent = "Link copiado!";
+        setTimeout(() => (b.textContent = antes), 2000);
+      } catch {
+        prompt("Copie o link:", b.dataset.url || location.href);
+      }
+    });
+  });
+</script>
+
+<style>
+  .compartilhar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0; }
+  .rotulo { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; color: var(--suave); margin-right: 4px; }
+  .bt { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--azul); background: #fff; color: var(--azul); text-decoration: none; cursor: pointer; }
+  .bt:hover { background: var(--cinza-claro); color: var(--azul); }
+  .bt.whats { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+  .bt.whats:hover { background: #18713d; color: #fff; }
+</style>
