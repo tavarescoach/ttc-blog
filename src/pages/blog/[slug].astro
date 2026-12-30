@@ -142,6 +142,9 @@ const faq = d.perguntas.length
   .corpo :global(.cta-whats .cta-titulo) { color: #155c33; }
   .corpo :global(.cta-email) { background: var(--cinza-claro); border-left: 4px solid var(--azul); }
   .corpo :global(.cta-email .cta-titulo) { color: var(--azul); }
+  .corpo :global(.cta-endereco) { font-size: 0.88rem !important; }
+  .corpo :global(.cta-endereco a) { color: #155c33; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .corpo :global(.cta-endereco a)::before { content: "📍 "; }
   .corpo :global(.cta-botao) { display: inline-block; font-weight: 700; padding: 10px 20px; border-radius: 999px; text-decoration: none; color: #fff; }
   .corpo :global(.cta-whats .cta-botao) { background: #1f8f4e; }
   .corpo :global(.cta-email .cta-botao) { background: var(--azul); }

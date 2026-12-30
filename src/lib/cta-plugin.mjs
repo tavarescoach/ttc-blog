@@ -3,6 +3,8 @@
 // Assim nenhum post precisa de chamada escrita à mão.
 
 const WHATS = "5521994642004";
+const MAPA = "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("TTC Centro de Performance, Av. Nossa Senhora de Copacabana, 1085, loja D, Copacabana, Rio de Janeiro");
 
 function linkWhats(ref) {
   const texto = `Ola, vim pelo blog do TTC e quero agendar minha consulta-treino. Ref: ${ref}`;
@@ -20,7 +22,12 @@ function ctaWhats() {
   return el("aside", { className: ["cta-inline", "cta-whats"] }, [
     el("p", { className: ["cta-titulo"] }, [txt("Quer ajuda para começar?")]),
     el("p", {}, [
-      txt("A primeira visita ao TTC é uma consulta-treino gratuita: uma conversa, um treino na turma e uma recomendação para você."),
+      txt("Conheça nossa sede em Copacabana, RJ. A primeira visita é uma consulta-treino gratuita: uma conversa, um treino na turma e uma recomendação para você."),
+    ]),
+    el("p", { className: ["cta-endereco"] }, [
+      el("a", { href: MAPA, rel: ["noopener"], target: "_blank" }, [
+        txt("Av. Nossa Senhora de Copacabana, 1085, loja D · Copacabana, Rio de Janeiro"),
+      ]),
     ]),
     el("a", { className: ["cta-botao"], href: linkWhats("BLOG-TEXTO"), rel: ["noopener"] }, [
       txt("Agendar pelo WhatsApp"),
