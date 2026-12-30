@@ -44,16 +44,16 @@ Dois dias fixos resolvem isso de um jeito simples:
 
 ## O que fazer nesses 2 dias
 
-Você não precisa de 20 exercícios. Precisa dos movimentos que a vida já pede de você todos os dias:
+Você não precisa de 20 exercícios. Precisa dos 4 padrões de movimento que a vida já pede de você todos os dias, nesta ordem de prioridade:
 
-1. **Sentar e levantar**: é o agachamento da vida real.
-2. **Pegar algo do chão**: dobrar quadril e joelhos com as costas firmes.
-3. **Empurrar**: abrir uma porta pesada, levantar-se do chão.
-4. **Puxar**: trazer uma mala para perto, abrir uma gaveta emperrada.
-5. **Carregar**: sacolas, mochila, uma criança no colo.
-6. **Levantar-se do chão**: simples até o dia em que deixa de ser.
+1. **Sentar e levantar**: cadeira, sofá, carro. É o gesto que você mais repete na vida.
+2. **Levantar do chão**: a caixa, a sacola, a mala. Empatado com o primeiro: ensina a dobrar o quadril e usar a força das pernas com as costas firmes.
+3. **Puxar**: trazer a mala para perto, abrir a porta pesada. Fortalece a musculatura de trás do corpo, que equilibra um dia inteiro com os braços à frente (celular, teclado, volante).
+4. **Empurrar**: o carrinho cheio, a janela travada, as mãos no chão para levantar.
 
-No TTC, esses 6 movimentos são a base de todo programa. O que muda de um aluno para outro é a variação, a carga e o ritmo de progressão.
+Carregar e levantar-se do chão são combinações desses 4. No TTC, esses padrões são a base de todo programa. O que muda de um aluno para outro é a variação, a carga e o ritmo de progressão.
+
+O passo a passo de cada um, com uma rotina de 10 minutos para fazer em casa, está no guia grátis [Os 4 movimentos que a vida pede](/guia).
 
 <div class="faca-hoje">
 
